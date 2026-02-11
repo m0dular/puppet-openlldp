@@ -44,14 +44,12 @@
 # Copyright (C) 2012 Mike Arnold, unless otherwise noted.
 #
 define openlldp::config::lldp (
-  $adminstatus,
+  Enum['disabled', 'tx', 'tx', 'rxtx'] $adminstatus,
   $bridgescope = 'nb'
 ) {
   Class['openlldp'] -> Openlldp::Config::Lldp[$title]
 
   $interface = $title
-  $states = [ '^disabled$', '^rx$', '^tx$', '^rxtx$' ]
-  validate_re($adminstatus, $states, '$adminstatus parameter must be disabled, rx, tx, or rxtx.')
   case $bridgescope {
     /^(nearest_bridge|nb)$/: {
       $scope = '-g nb'

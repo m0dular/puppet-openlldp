@@ -60,11 +60,11 @@
 # Copyright (C) 2012 Mike Arnold, unless otherwise noted.
 #
 define openlldp::config::tlv (
-  $portDesc    = 'no',
-  $sysName     = 'no',
-  $sysDesc     = 'no',
-  $sysCap      = 'no',
-  $mngAddr     = 'no',
+  Enum['yes', 'no'] $portDesc    = 'no',
+  Enum['yes', 'no'] $sysName     = 'no',
+  Enum['yes', 'no'] $sysDesc     = 'no',
+  Enum['yes', 'no'] $sysCap      = 'no',
+  Enum['yes', 'no'] $mngAddr     = 'no',
 #  $macPhyCfg   = 'no',
 #  $powerMdi    = 'no',
 #  $linkAgg     = 'no',
@@ -75,12 +75,6 @@ define openlldp::config::tlv (
   Class['openlldp'] -> Openlldp::Config::Tlv[$title]
 
   $interface = $title
-  $states = [ '^yes$', '^no$' ]
-  validate_re($portDesc, $states, '$portDesc parameter must be yes or no.')
-  validate_re($sysName,  $states, '$sysName parameter must be yes or no.')
-  validate_re($sysDesc,  $states, '$sysDesc parameter must be yes or no.')
-  validate_re($sysCap,   $states, '$sysCap parameter must be yes or no.')
-  validate_re($mngAddr,  $states, '$mngAddr parameter must be yes or no.')
   #validate_re($status, $states, '$status parameter must be yes or no.')
   case $bridgescope {
     /^(nearest_bridge|nb)$/: {

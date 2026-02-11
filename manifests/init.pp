@@ -62,19 +62,14 @@
 #
 class openlldp (
   $ensure              = $openlldp::params::ensure,
-  $autoupgrade         = $openlldp::params::safe_autoupgrade,
+  Boolean $autoupgrade         = $openlldp::params::safe_autoupgrade,
   $package_name        = $openlldp::params::package_name,
   $service_ensure      = $openlldp::params::service_ensure,
   $service_name        = $openlldp::params::service_name,
-  $service_enable      = $openlldp::params::safe_service_enable,
-  $service_hasrestart  = $openlldp::params::safe_service_hasrestart,
+  Boolean $service_enable      = $openlldp::params::safe_service_enable,
+  Boolean $service_hasrestart  = $openlldp::params::safe_service_hasrestart,
   $service_hasstatus   = $openlldp::params::service_hasstatus
 ) inherits openlldp::params {
-  # Validate our booleans
-  validate_bool($autoupgrade)
-  validate_bool($service_enable)
-  validate_bool($service_hasrestart)
-  validate_bool($service_hasstatus)
 
   case $ensure {
     /(present)/: {
